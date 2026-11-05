@@ -17,9 +17,6 @@ const cormorant = Cormorant_Garamond({
 
 const siteName = "Maina";
 
-// TEMPORAL: en true, todo el sitio muestra solo el blackout. Volver a false para restaurar.
-const SITE_PAUSED = true;
-
 export const metadata: Metadata = {
   title: { default: siteName, template: `%s | ${siteName}` },
   description:
@@ -29,16 +26,6 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  if (SITE_PAUSED) {
-    return (
-      <html lang="en" className={`${jost.variable} h-full antialiased`}>
-        <body className="font-sans flex min-h-full items-center justify-center bg-black px-4 text-center text-white">
-          <p className="text-lg tracking-wide">Free tier exceeded — deployment paused</p>
-        </body>
-      </html>
-    );
-  }
-
   return (
     <html lang="es" className={`${jost.variable} ${cormorant.variable} h-full antialiased`}>
       <body className="font-sans min-h-full flex flex-col">
