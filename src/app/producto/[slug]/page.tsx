@@ -6,6 +6,14 @@ import { demoProducts } from "@/lib/demo-products";
 import { formatPrice } from "@/lib/format";
 import { AddToCart } from "@/components/add-to-cart";
 
+// ISR: cada producto se renderiza la primera vez que alguien lo visita y después
+// se sirve cacheado, regenerándose como máximo cada 60s.
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  return [];
+}
+
 export default async function ProductPage({
   params,
 }: {

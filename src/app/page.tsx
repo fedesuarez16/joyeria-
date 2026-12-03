@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getCategories, getProducts, type Category, type ProductWithRelations } from "@/lib/queries";
+import { getPublicCategories, getProducts, type Category, type ProductWithRelations } from "@/lib/queries";
 import { demoCategories, demoProducts } from "@/lib/demo-products";
 import { ProductCard } from "@/components/product-card";
 import { SearchBar } from "@/components/search-bar";
@@ -16,7 +16,7 @@ export default async function CatalogPage({
 }) {
   const { q, categoria, subcategoria } = await searchParams;
   let [categories, products]: [Category[], ProductWithRelations[]] = await Promise.all([
-    getCategories(),
+    getPublicCategories(),
     getProducts({ q, categorySlug: categoria, subcategorySlug: subcategoria }),
   ]);
 

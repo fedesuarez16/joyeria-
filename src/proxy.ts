@@ -41,5 +41,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  // Solo las rutas que leen la sesión en el servidor. El catálogo público no pasa por acá:
+  // en el navegador, el cliente de Supabase (header-auth) ya refresca el token solo.
+  matcher: ["/admin/:path*", "/cuenta/:path*", "/nueva-contrasena"],
 };
